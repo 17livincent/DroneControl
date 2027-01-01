@@ -111,6 +111,11 @@ TEST(PIDControllerTest, RejectsNonfiniteMeasurements)
     }
 }
 
+TEST(PIDControllerTest, RejectsInvalidDerivativeMode)
+{
+    EXPECT_THROW(PIDController(PIDGains{}, static_cast<DerivativeMode>(99)), std::invalid_argument);
+}
+
 TEST(PIDControllerTest, RejectsNonpositiveOrNonfiniteTimesteps)
 {
     PIDController controller{gains};
