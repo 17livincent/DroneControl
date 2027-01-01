@@ -5,7 +5,7 @@
 
 void testRotationalDynamics();
 
-int main(int argc, char** argv) {
+int main() {
     std::cout << "DroneControl Simulator" << std::endl;
 
     testRotationalDynamics();

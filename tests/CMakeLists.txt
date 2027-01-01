@@ -17,6 +17,7 @@ add_executable(Test_RotationalDynamics
 
 target_link_libraries(Test_RotationalDynamics
     PRIVATE
+    project_compile_options
     RotationalDynamics
     GTest::gtest_main)
 
