@@ -21,4 +21,14 @@ target_link_libraries(Test_RotationalDynamics
     RotationalDynamics
     GTest::gtest_main)
 
+add_executable(Test_PIDController
+    Test_PIDController.cpp)
+
+target_link_libraries(Test_PIDController
+    PRIVATE
+    project_compile_options
+    PIDController
+    GTest::gtest_main)
+
 gtest_discover_tests(Test_RotationalDynamics)
+gtest_discover_tests(Test_PIDController)

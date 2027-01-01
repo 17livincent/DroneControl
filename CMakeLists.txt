@@ -22,7 +22,8 @@ add_subdirectory(src)
 target_link_libraries(drone_sim
     PRIVATE
     project_compile_options
-    RotationalDynamics)
+    RotationalDynamics
+    PIDController)
 
 include(CTest)
 if(BUILD_TESTING)
