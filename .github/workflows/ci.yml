@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-26.04
+    env:
+      CXX: g++-15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Configure
+        run: cmake --preset drone_sim
+
+      - name: Build
+        run: cmake --build --preset drone_sim
+
+      - name: Test
+        run: ctest --test-dir build/drone_sim --output-on-failure
