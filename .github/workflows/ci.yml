@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Check C++ formatting
+        run: git ls-files -z -- '*.cpp' '*.hpp' | xargs -0 clang-format-21 --dry-run --Werror
+
       - name: Configure
         run: cmake --preset drone_sim
 

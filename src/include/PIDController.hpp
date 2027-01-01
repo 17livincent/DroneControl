@@ -31,10 +31,9 @@ struct PIDTerms
 
 class PIDController
 {
-public:
+  public:
     explicit PIDController(PIDGains gains,
-        DerivativeMode derivativeMode = DerivativeMode::OnMeasurement
-    );
+                           DerivativeMode derivativeMode = DerivativeMode::OnMeasurement);
 
     [[nodiscard]] double update(double setpoint, double measurement, double dt);
 
@@ -46,10 +45,9 @@ public:
 
     [[nodiscard]] bool isInitialized() const noexcept;
 
-    [[nodiscard]] DerivativeMode
-        getDerivativeMode() const noexcept;
+    [[nodiscard]] DerivativeMode getDerivativeMode() const noexcept;
 
-private:
+  private:
     PIDGains gains_;
     DerivativeMode derivativeMode_;
 

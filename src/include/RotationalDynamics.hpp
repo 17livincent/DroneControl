@@ -10,7 +10,7 @@
 
 class RotationalDynamics
 {
-public:
+  public:
     /**
      * @brief Construct a new Rotational Dynamics object
      *
@@ -37,7 +37,7 @@ public:
     [[nodiscard]] double getAngularAcceleration() const;
     [[nodiscard]] double getMomentOfInertia() const;
 
-private:
+  private:
     // Moment of inertia in kg * m^2
     double momentOfInertia_;
 

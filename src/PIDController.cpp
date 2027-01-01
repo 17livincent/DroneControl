@@ -11,21 +11,24 @@
 
 static bool isValidGain(double gain);
 
-PIDController::PIDController(
-        PIDGains gains,
-        DerivativeMode derivativeMode)
+PIDController::PIDController(PIDGains gains, DerivativeMode derivativeMode)
 {
-    if(isValidGain(gains.kp) && isValidGain(gains.ki) && isValidGain(gains.kd))
+    if (!(isValidGain(gains.kp) && isValidGain(gains.ki) && isValidGain(gains.kd)))
+    {
+        throw std::invalid_argument("Valid gain values required.");
+    }
+    else if ((derivativeMode != DerivativeMode::OnError) &&
+             (derivativeMode != DerivativeMode::OnMeasurement))
+    {
+        throw std::invalid_argument("Invalid derivative mode.");
+    }
+    else
     {
         this->gains_.kp = gains.kp;
         this->gains_.ki = gains.ki;
         this->gains_.kd = gains.kd;
         this->derivativeMode_ = derivativeMode;
         this->initialized_ = false;
-    }
-    else
-    {
-        throw std::invalid_argument("Valid gain values required.");
     }
 }
 
@@ -54,16 +57,18 @@ double PIDController::update(double setpoint, double measurement, double dt)
         // Previous sample available?  Calculate D.
         // Otherwise, D = 0.
 
-        if(this->initialized_)
+        if (this->initialized_)
         {
-            switch(this->derivativeMode_)
+            switch (this->derivativeMode_)
             {
-                case DerivativeMode::OnError:
-                    this->terms_.derivative = this->gains_.kd * (this->terms_.error - this->previousError_) / dt;
-                    break;
-                case DerivativeMode::OnMeasurement:
-                    this->terms_.derivative = (-1) * this->gains_.kd * (measurement - this->previousMeasurement_) / dt;
-                    break;
+            case DerivativeMode::OnError:
+                this->terms_.derivative =
+                    this->gains_.kd * (this->terms_.error - this->previousError_) / dt;
+                break;
+            case DerivativeMode::OnMeasurement:
+                this->terms_.derivative =
+                    (-1) * this->gains_.kd * (measurement - this->previousMeasurement_) / dt;
+                break;
             }
         }
         else
@@ -71,7 +76,8 @@ double PIDController::update(double setpoint, double measurement, double dt)
             this->terms_.derivative = 0;
         }
 
-        this->terms_.output = this->terms_.proportional + this->terms_.integral + this->terms_.derivative;
+        this->terms_.output =
+            this->terms_.proportional + this->terms_.integral + this->terms_.derivative;
 
         // Update previous error and measurement
         this->previousError_ = this->terms_.error;
