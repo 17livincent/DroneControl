@@ -12,3 +12,7 @@ A C++ project to explore PID and drone control.
 | Compiler warnings | `-Wall -Wextra -Wpedantic -Werror` |
 | Floating-point precision | `double` |
 | Physical units | SI, radians |
+| Numerical integration | Semi-implicit Euler initially |
+| Unit testing | GoogleTest |
+| Test orchestration | CTest |
+| Architecture | Independent, reusable library targets |

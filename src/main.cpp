@@ -21,10 +21,12 @@ void testRotationalDynamics()
 
     std::cout << "Test rotational dynamics..." << std::endl;
 
-    for(uint8_t iteration = 0; iteration < 100; iteration++)
+    for(std::size_t iteration = 0; iteration < 100; iteration++)
     {
+        std::cout << iteration * TIMESTEP << "s:" << "Angle: " << rotationalDynamics.getAngle() <<
+            "\tAngular Velocity: " << rotationalDynamics.getAngularVelocity() <<
+            "\tAngular Acceleration: " << rotationalDynamics.getAngularAcceleration() << std::endl;
         rotationalDynamics.update(APPLIED_TORQUE, TIMESTEP);
-        std::cout << iteration * TIMESTEP << "s:" << "Angle: " << rotationalDynamics.getAngle() << "\tAngular Velocity: " << rotationalDynamics.getAngularVelocity() << "\tAngular Acceleration: " << rotationalDynamics.getAngularAcceleration() << std::endl;
     }
 
 }

@@ -1,5 +1,5 @@
 /**
- * @file RotationalDynamics.hpp
+ * @file RotationalDynamics.cpp
  * @author Vincent Li (li.vincent0@gmail.com)
  *
  */
@@ -30,10 +30,10 @@ void RotationalDynamics::update(double torque, double dt) {
         this->angularAcceleration_ = torque / this->momentOfInertia_;
 
         // Update velocity
-        this->angularVelocity_ = this->angularVelocity_ + this->angularAcceleration_ * dt;
+        this->angularVelocity_ += this->angularAcceleration_ * dt;
 
         // Update angle
-        this->angle_ = this->angle_ + this->angularVelocity_ * dt;
+        this->angle_ += this->angularVelocity_ * dt;
     }
     else
     {
