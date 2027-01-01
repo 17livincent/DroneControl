@@ -1,7 +1,7 @@
 #include "RotationalDynamics.hpp"
 
 #include <iostream>
-#include <cstdint>
+#include <cstddef>
 
 void testRotationalDynamics();
 
