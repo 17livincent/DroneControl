@@ -1,7 +1,30 @@
+#include "RotationalDynamics.hpp"
+
 #include <iostream>
+#include <cstdint>
+
+void testRotationalDynamics();
 
 int main(int argc, char** argv) {
     std::cout << "DroneControl Simulator" << std::endl;
 
+    testRotationalDynamics();
+
     return 0;
+}
+
+void testRotationalDynamics()
+{
+    const double APPLIED_TORQUE = 0.01;
+    const double TIMESTEP = 0.01;
+    RotationalDynamics rotationalDynamics = RotationalDynamics{0.002};
+
+    std::cout << "Test rotational dynamics..." << std::endl;
+
+    for(uint8_t iteration = 0; iteration < 100; iteration++)
+    {
+        rotationalDynamics.update(APPLIED_TORQUE, TIMESTEP);
+        std::cout << iteration * TIMESTEP << "s:" << "Angle: " << rotationalDynamics.getAngle() << "\tAngular Velocity: " << rotationalDynamics.getAngularVelocity() << "\tAngular Acceleration: " << rotationalDynamics.getAngularAcceleration() << std::endl;
+    }
+
 }
